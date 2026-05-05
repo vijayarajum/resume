@@ -1,0 +1,348 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume - Dr. Vijaya Raju Motru</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.0/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-start: #edf2fb;
+            --bg-end: #f8fbff;
+            --card-bg: #ffffff;
+            --header-start: #2d6cdf;
+            --header-end: #39a6b1;
+            --accent: #10b981;
+            --text-strong: #1f2937;
+            --text-medium: #4b5563;
+            --border: #dbeafe;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top, #e6f0ff 0%, var(--bg-end) 45%, #f8fbff 100%);
+            color: var(--text-strong);
+            min-height: 100vh;
+            padding: 40px 0;
+        }
+        
+        .resume-container {
+            background: var(--card-bg);
+            border-radius: 18px;
+            box-shadow: 0 30px 80px rgba(33, 54, 138, 0.12);
+            overflow: hidden;
+            border: 1px solid rgba(59, 130, 246, 0.16);
+        }
+        
+        .header-section {
+            background: linear-gradient(135deg, var(--header-start), var(--header-end));
+            color: white;
+            padding: 48px 40px;
+            position: relative;
+        }
+        
+        .header-section::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top right, rgba(255,255,255,0.18), transparent 40%);
+            pointer-events: none;
+        }
+        
+        .header-section h1 {
+            position: relative;
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            letter-spacing: -0.8px;
+        }
+        
+        .header-section .title,
+        .header-section .institution {
+            position: relative;
+            font-size: 1.05rem;
+            opacity: 0.92;
+            margin-bottom: 8px;
+        }
+        
+        .content-section {
+            padding: 40px 40px 48px;
+        }
+        
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 22px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(16,185,129,0.65), rgba(59,130,246,0.65));
+            margin-left: 16px;
+        }
+        
+        .section-card {
+            margin-bottom: 32px;
+            padding: 24px;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .section-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 25px 45px rgba(15, 23, 42, 0.08);
+        }
+        
+        .info-group {
+            margin-bottom: 16px;
+            padding: 16px 18px;
+            background: #f8fbff;
+            border-left: 4px solid var(--accent);
+            border-radius: 12px;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+        
+        .info-group:hover {
+            background: #eef7f5;
+            transform: translateX(3px);
+        }
+        
+        .info-label {
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 4px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+        
+        .info-value {
+            color: var(--text-medium);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+        
+        .list-item {
+            padding: 12px 0;
+            padding-left: 28px;
+            position: relative;
+            line-height: 1.75;
+            color: var(--text-medium);
+        }
+        
+        .list-item:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 15px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+        
+        .skill-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(59,130,246,0.12);
+            color: #1d4ed8;
+            border: 1px solid rgba(59,130,246,0.18);
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-size: 0.92rem;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            font-weight: 600;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+        
+        .skill-badge:hover {
+            transform: translateY(-2px);
+            background: rgba(59,130,246,0.18);
+        }
+        
+        .achievement-item {
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 18px 18px;
+            margin-bottom: 14px;
+            border-radius: 14px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .achievement-item:hover {
+            transform: translateX(4px);
+            box-shadow: 0 20px 35px rgba(59,130,246,0.12);
+        }
+        
+        .interest-badge {
+            display: inline-flex;
+            align-items: center;
+            background: #f0f9ff;
+            color: #1e3a8a;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 0.92rem;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            border: 1px solid rgba(59,130,246,0.22);
+            font-weight: 600;
+        }
+        
+        .contact-link {
+            color: #2563eb;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .contact-link:hover {
+            color: #1d4ed8;
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .header-section {
+                padding: 32px 24px;
+            }
+            
+            .header-section h1 {
+                font-size: 2.2rem;
+            }
+            
+            .content-section {
+                padding: 28px 24px 32px;
+            }
+            
+            .section-title {
+                font-size: 1.2rem;
+            }
+            
+            .section-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container-lg">
+        <div class="resume-container">
+            <!-- Header Section -->
+            <div class="header-section">
+                <h1>Dr. Vijaya Raju Motru</h1>
+                <p class="title">Associate Professor in Computer Science & Engineering</p>
+                <p class="institution">Swarnandhra College of Engineering and Technology, Narsapuram</p>
+            </div>
+
+            <!-- Main Content -->
+            <div class="content-section">
+                <!-- Contact Information -->
+                <div class="section-card">
+                    <h2 class="section-title"><i class="bi bi-telephone"></i> Contact Information</h2>
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <div class="info-group">
+                                <div class="info-label"><i class="bi bi-envelope"></i> Email</div>
+                                <div class="info-value"><a href="mailto:your.email@example.com" class="contact-link">your.email@example.com</a></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-group">
+                                <div class="info-label"><i class="bi bi-telephone"></i> Phone</div>
+                                <div class="info-value">+91-XXXXXXXXXX</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-group">
+                                <div class="info-label"><i class="bi bi-linkedin"></i> LinkedIn</div>
+                                <div class="info-value"><a href="https://linkedin.com/in/yourprofile" class="contact-link">linkedin.com/in/yourprofile</a></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education -->
+                <div class="section-card">
+                    <h2 class="section-title"><i class="bi bi-mortarboard"></i> Education</h2>
+                    <div class="mt-4">
+                        <div class="list-item"><strong>Ph.D. in Computer Science</strong> – [University Name]</div>
+                        <div class="list-item"><strong>M.Tech in Computer Science</strong> – [University Name]</div>
+                        <div class="list-item"><strong>B.Tech in Computer Science</strong> – [University Name]</div>
+                    </div>
+                </div>
+
+                <!-- Experience -->
+                <div class="section-card">
+                    <h2 class="section-title"><i class="bi bi-briefcase"></i> Experience</h2>
+                    <div class="mt-4">
+                        <div class="list-item"><strong>Associate Professor</strong>, Swarnandhra College of Engineering and Technology</div>
+                        <div class="list-item"><strong>Event Coordinator & Academic Leader</strong></div>
+                        <div class="list-item"><strong>Technical Workflow Innovator</strong> (Google Forms, Python Automation)</div>
+                    </div>
+                </div>
+
+                <!-- Skills -->
+                <div class="section-card">
+                    <h2 class="section-title"><i class="bi bi-lightning-charge"></i> Skills</h2>
+                    <div class="mt-4">
+                        <span class="skill-badge">Google Apps Script Automation</span>
+                        <span class="skill-badge">Python Scripting</span>
+                        <span class="skill-badge">Workflow Automation</span>
+                        <span class="skill-badge">Translation & Mapping</span>
+                        <span class="skill-badge">Event Coordination</span>
+                        <span class="skill-badge">Content Creation</span>
+                    </div>
+                </div>
+
+                <!-- Achievements -->
+                <div class="section-card">
+                    <h2 class="section-title"><i class="bi bi-star"></i> Achievements</h2>
+                    <div class="mt-4">
+                        <div class="achievement-item">
+                            <strong>NPTEL Course Completion</strong> - Successfully completed NPTEL Course in Data Mining
+                        </div>
+                        <div class="achievement-item">
+                            <strong>Workflow Automation</strong> - Designed automated workflows for project reviews
+                        </div>
+                        <div class="achievement-item">
+                            <strong>Academic Leadership</strong> - Coordinated major academic events with high student participation
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interests -->
+                <div class="section-card">
+                    <h2 class="section-title"><i class="bi bi-heart"></i> Interests</h2>
+                    <div class="mt-4">
+                        <span class="interest-badge">Workflow Automation</span>
+                        <span class="interest-badge">Event Coordination</span>
+                        <span class="interest-badge">Educational Content</span>
+                        <span class="interest-badge">Volleyball & Fitness</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
